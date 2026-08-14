@@ -1,10 +1,10 @@
 import {
-  forwardRef,
   useId,
   useRef,
   useState,
   type ComponentProps,
   type FormEvent,
+  type Ref,
 } from 'react'
 
 interface FancyInputProps extends ComponentProps<'input'> {
@@ -12,10 +12,7 @@ interface FancyInputProps extends ComponentProps<'input'> {
   hint?: string
 }
 
-const FancyInput = forwardRef<HTMLInputElement, FancyInputProps>(function FancyInput(
-  { label, hint, id, ...props },
-  ref,
-) {
+function FancyInput({ label, hint, id, ref, ...props }: FancyInputProps) {
   const generatedId = useId()
   const inputId = id ?? generatedId
 
@@ -26,16 +23,14 @@ const FancyInput = forwardRef<HTMLInputElement, FancyInputProps>(function FancyI
       {hint && <small className="field-hint">{hint}</small>}
     </div>
   )
-})
+}
 
 interface MessageListProps {
   messages: string[]
+  ref?: Ref<HTMLDivElement>
 }
 
-const MessageList = forwardRef<HTMLDivElement, MessageListProps>(function MessageList(
-  { messages },
-  ref,
-) {
+function MessageList({ messages, ref }: MessageListProps) {
   return (
     <div ref={ref} className="message-list">
       {messages.map((message, index) => (
@@ -45,7 +40,7 @@ const MessageList = forwardRef<HTMLDivElement, MessageListProps>(function Messag
       ))}
     </div>
   )
-})
+}
 
 const INITIAL_MESSAGES = Array.from({ length: 14 }, (_, index) => `پیام شماره ${index + 1}`)
 
@@ -86,10 +81,11 @@ export function RefManager() {
 
   return (
     <section className="scenario">
-      <h2>سناریوی ۴: forwardRef</h2>
+      <h2>سناریوی ۴: ref به‌عنوان prop (بدون forwardRef)</h2>
       <p className="scenario-desc">
-        <code>FancyInput</code> و <code>MessageList</code> با <code>forwardRef</code> رفرنس خود را به
-        DOM واقعی (input و div) منتقل می‌کنند تا والد مستقیماً به آن‌ها دسترسی داشته باشد.
+        <code>FancyInput</code> و <code>MessageList</code> رفرنس را مستقیم از props می‌گیرند و به DOM
+        واقعی (input و div) منتقل می‌کنند. در React 19، <code>ref</code> یک prop معمولی است و دیگر
+        نیازی به <code>forwardRef</code> نیست.
       </p>
 
       <div className="ref-fields">
