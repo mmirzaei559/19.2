@@ -29,7 +29,7 @@ function createTodo(id: string, text: string): Todo {
   return { id, text, completed: false }
 }
 
-function pushHistory(state: TodoState, todos: Todo[]): Pick<TodoState, 'past' | 'future'> {
+function pushHistory(state: TodoState): Pick<TodoState, 'past' | 'future'> {
   return { past: [...state.past, state.todos], future: [] }
 }
 
@@ -37,31 +37,31 @@ function addTodo(state: TodoState, id: string, text: string): TodoState {
   const trimmed = text.trim()
   if (!trimmed) return state
   const todos = [...state.todos, createTodo(id, trimmed)]
-  return { todos, ...pushHistory(state, todos) }
+  return { todos, ...pushHistory(state) }
 }
 
 function updateTodo(state: TodoState, id: string, text: string): TodoState {
   const trimmed = text.trim()
   if (!trimmed) return state
   const todos = state.todos.map((todo) => (todo.id === id ? { ...todo, text: trimmed } : todo))
-  return { todos, ...pushHistory(state, todos) }
+  return { todos, ...pushHistory(state) }
 }
 
 function toggleTodo(state: TodoState, id: string): TodoState {
   const todos = state.todos.map((todo) =>
     todo.id === id ? { ...todo, completed: !todo.completed } : todo,
   )
-  return { todos, ...pushHistory(state, todos) }
+  return { todos, ...pushHistory(state) }
 }
 
 function removeTodo(state: TodoState, id: string): TodoState {
   const todos = state.todos.filter((todo) => todo.id !== id)
-  return { todos, ...pushHistory(state, todos) }
+  return { todos, ...pushHistory(state) }
 }
 
 function clearCompleted(state: TodoState): TodoState {
   const todos = state.todos.filter((todo) => !todo.completed)
-  return { todos, ...pushHistory(state, todos) }
+  return { todos, ...pushHistory(state) }
 }
 
 function undo(state: TodoState): TodoState {

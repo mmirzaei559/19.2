@@ -1,4 +1,4 @@
-import { useTheme, type Theme } from './ThemeContext'
+import { useTheme, type Theme } from './theme-context'
 
 const THEMES: { value: Theme; label: string }[] = [
   { value: 'dark', label: 'تیره' },
